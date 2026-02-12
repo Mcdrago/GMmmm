@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hello Love 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&family=Great+Vibes&family=Dancing+Script&display=swap" rel="stylesheet">
+<style>
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  text-align:center;
+  overflow-x:hidden;
+  background: linear-gradient(135deg,#ffd6e7,#ffeaf4);
+  height:100vh;
+  position:relative;
+}
+
+/* Floating Hearts/Teddies/Lilies */
+.floating {
+  position: fixed;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp 6s linear infinite;
+  opacity: 0.7;
+}
+@keyframes floatUp {0%{transform:translateY(0);}100%{transform:translateY(-110vh);}}
+
+/* Landing Text */
+#landingText, #greetText {
+  font-family: 'Great Vibes', cursive;
+  font-size: 60px;
+  color:#ff2e75;
+  opacity:0;
+  text-shadow:0 0 20px #ff77aa;
+}
+#greetText {font-size:32px;margin-top:20px;}
+
+/* Buttons */
+button {
+  padding:12px 25px;
+  margin:10px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+.yes {background:#ff2e75;color:white;}
+.no {background:#444;color:white;position:relative;}
+.hidden {display:none;}
+
+/* Flower & Letter */
+#flowerArea {margin-top:40px;}
+#lily {
+  font-size:120px;
+  opacity:0;
+  text-shadow:0 0 25px #ff77aa;
+  animation: pop 1.5s ease forwards;
+}
+@keyframes pop {from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+#letter {
+  max-width:600px;
+  margin:30px auto;
+  font-size:20px;
+  line-height:1.8;
+  font-family:'Dancing Script', cursive;
+  opacity:0;
+}
+
+/* Popup */
+.popup {
+  position: fixed;
+  top:30%;
+  left:50%;
+  transform: translate(-50%,-50%);
+  background:white;
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 0 20px rgba(0,0,0,0.2);
+  z-index:100;
+}
+
+/* Music Button */
+.music-btn {
+  margin-top:30px;
+  background:#ff77aa;
+  color:white;
+  padding:12px 25px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-size:16px;
+}
+
+/* Particle / Confetti */
+.particle {position:fixed;pointer-events:none;z-index:50;}
+</style>
+</head>
+<body>
+
+<!-- Landing Section -->
+<div id="landingSection">
+  <h1 id="landingText">Hello Love 💗</h1>
+  <h2 id="greetText">Hope you had a great day ✨</h2>
+  <button class="music-btn" id="musicBtn">Play Music 🎶</button>
+</div>
+
+<!-- Proposal Section -->
+<div id="proposal" class="hidden">
+  <h2 id="proposalText">Be mine — not for a moment, not for a lifetime… but always and forever, until the last star fades and eternity ends.</h2>
+  <button class="yes" id="yesBtn">💖 Kabul Hai</button>
+  <button class="no" id="noBtn">🙈 No</button>
+</div>
+
+<!-- Grab Flower Section -->
+<div id="flowerSection" class="hidden">
+  <button id="grabFlowerBtn">Grab Your Flower 🌸</button>
+</div>
+
+<!-- Flower & Letter -->
+<div id="flowerArea" class="hidden">
+  <div id="lily">🌸</div>
+  <div id="letter">
+    <p>
+      When you love someone,<br>
+      you have to be brave — brave enough to tell them you love them,<br>
+      or brave enough to watch them love someone else.<br><br>
+      And I don’t want to be the second one.<br><br>
+      As I said earlier…<br>
+      I intend to be your last.<br><br>
+      Yours,<br>
+      Santa Klaus ❤️<br><br>
+      <strong>If you are in, I will be waiting for your text</strong>
+    </p>
+  </div>
+</div>
+
+<!-- Popup -->
+<div id="popup" class="popup hidden">
+  <p>Are you sure, Love? Think again 😜💗</p>
+  <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" width="150">
+  <br><br>
+  <button onclick="closePopup()">Okay okay 😅</button>
+</div>
+
+<!-- YouTube iframe -->
+<iframe id="ytplayer" width="0" height="0" src="https://www.youtube.com/embed/Vabo2KVaEwA?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+/* ------------------- Floating Hearts/Teddies/Lilies ------------------- */
+setInterval(()=>{
+  const elem=document.createElement("div");
+  elem.className="floating";
+  const arr=["💖","🧸","🌸"];
+  elem.innerHTML=arr[Math.floor(Math.random()*arr.length)];
+  elem.style.left=Math.random()*100+"vw";
+  elem.style.fontSize=(Math.random()*20+20)+"px";
+  document.body.appendChild(elem);
+  setTimeout(()=>elem.remove(),6000);
+},500);
+
+/* ------------------- Sequential Fade-in Landing ------------------- */
+const landingText=document.getElementById("landingText");
+const greetText=document.getElementById("greetText");
+setTimeout(()=>{landingText.style.transition="opacity 2s"; landingText.style.opacity=1;},1000);
+setTimeout(()=>{greetText.style.transition="opacity 2s"; greetText.style.opacity=1;},3000);
+setTimeout(()=>{document.getElementById("proposal").classList.remove("hidden");},5000);
+
+/* ------------------- Music ------------------- */
+const musicBtn=document.getElementById("musicBtn");
+musicBtn.addEventListener("click", ()=>{
+  const player=document.getElementById("ytplayer");
+  player.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+});
+
+/* ------------------- No Button ------------------- */
+const noBtn=document.getElementById("noBtn");
+let noHoverCount=0;
+noBtn.addEventListener("mouseover", ()=>{
+  if(noHoverCount<3){
+    noBtn.style.position="absolute";
+    noBtn.style.left=Math.random()*80+"%";
+    noBtn.style.top=Math.random()*80+"%";
+    noHoverCount++;
+  } else {
+    noBtn.classList.add("hidden");
+    document.getElementById("popup").classList.remove("hidden");
+  }
+});
+
+/* ------------------- Yes Button ------------------- */
+const yesBtn=document.getElementById("yesBtn");
+yesBtn.addEventListener("click",()=>{
+  document.body.style.background="linear-gradient(135deg,#ffe4e1,#ffc0cb)";
+  for(let i=0;i<150;i++){createParticle();}
+  alert("You just made me the happiest person alive 💖");
+  setTimeout(()=>document.getElementById("flowerSection").classList.remove("hidden"),2000);
+});
+
+/* ------------------- Grab Flower ------------------- */
+document.getElementById("grabFlowerBtn").addEventListener("click", ()=>{
+  const lily=document.getElementById("lily");
+  lily.style.opacity=1;
+  lily.style.animation="pop 2s ease forwards";
+  setTimeout(()=>{document.getElementById("letter").style.opacity=1;},3000);
+});
+
+/* ------------------- Particle / Confetti ------------------- */
+function createParticle(){
+  const p=document.createElement("div");
+  p.className="particle";
+  const emojis=["💖","🌹","✨"];
+  p.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+  p.style.left=Math.random()*100+"vw";
+  p.style.top="-10px";
+  p.style.fontSize=(Math.random()*30+20)+"px";
+  document.body.appendChild(p);
+  const duration=4000+Math.random()*2000;
+  const start=Date.now();
+  function move(){
+    const elapsed=Date.now()-start;
+    const progress=elapsed/duration;
+    p.style.top=progress*100+"vh";
+    if(progress<1) requestAnimationFrame(move);
+    else p.remove();
+  }
+  move();
+}
+
+/* ------------------- Popup ------------------- */
+function closePopup(){document.getElementById("popup").classList.add("hidden");}
+</script>
+</body>
+</html>
